@@ -1,7 +1,7 @@
 #!/bin/sh
 
-VERSION=3.1
-DATE='Apr 27, 2025'
+VERSION=3.0
+DATE='November 11, 2026'
 DIR=share
 
 needed () {
@@ -33,29 +33,26 @@ rm -f "$DB" "$POD"
 mkdir -p "$DIR"
 maint/fill_pds -z -c -f "$DB" data/pdz_000002-004096.txt
 bzcat `needed $MAX data/pdz_*.txt.bz2` | maint/fill_pds -r-$MAX -z -f "$DB"
-maint/fill_pds -l -a -f "$DB" data/pdm_000002-004096.txt
-bzcat `needed $MAX data/pdm_*.txt.bz2` | maint/fill_pds -r-$MAX -l -a -f "$DB"
-maint/fill_pds -r-$MAX -L -a -f "$DB" data/pdl_*.txt
-maint/fill_pds -g -a -f "$DB" data/pdg_000002-004096.txt
-maint/fill_pds -r-$MAX -G -a -f "$DB" data/pdG.txt
-maint/fill_spaces -C -f "$DB" data/spc_0000002-0004096.txt
-bzcat data/spc_*.txt.bz2 |maint/fill_spaces -r-$MAX -f "$DB"
+maint/fill_pds -r-$MAX -L -a -f "$DB" data/pdli_*.txt
+maint/fill_pds -r-$MAX -G -a -f "$DB" data/pdgi_*.txt
+maint/fill_spaces -C -r-$MAX -f "$DB" data/spc_*.txt
 maint/make_pod --version=$VERSION --version_date="$DATE" --name=$NAME \
     --summary="size $SIZE database with planar difference set samples" \
     <<EOT >"$POD"
 This file is a larger alternative to the default database distributed
 with the Perl 5 module Math::DifferenceSet::Planar.
 
-It contains $COUNT cyclic planar difference set planes with orders
-ranging from 2 to $MAX.  For all planes, std reference sets are included.
-For $L_QUANT, lex reference sets are included,
-too.  For $G_QUANT, gap reference sets are
-included, too.  The database also contains planar difference set space
-data for the same range of orders as its planes.
+It contains $COUNT cyclic planar difference set planes
+with orders ranging from 2 to $MAX.
+For all planes, std reference sets are included.
+For $L_QUANT, lex reference sets are included, too.
+For $G_QUANT, gap reference sets are included, too.
+The database also contains planar difference set space data
+for the same range of orders as its planes.
 EOT
 
 done <<EOT
-16384 1961 16384 4999 M
-46337 4875 46337 4999 L
-131449 12400 131449 4999 XL
+16384 1961 16384 16384 M
+46337 4875 46337 16807 L
+131449 12400 131449 16807 XL
 EOT

@@ -5,13 +5,13 @@ NAME=$BASENAME.db
 DIR=share
 DB=$DIR/$NAME
 POD=$DIR/$BASENAME.pod
-VERSION=3.1
-DATE='April 26, 2025'
+VERSION=3.0
+DATE='November 11, 2026'
 
 rm -f "$DB" "$POD"
 mkdir -p "$DIR"
 bzcat data/extra_*.txt.bz2 |maint/fill_pds -z -c -f "$DB"
-maint/fill_pds -r200000- -L -a -f "$DB" data/pdl_*.txt
+maint/fill_pds -L -a -f "$DB" data/pdli_extra.txt
 maint/fill_spaces -C -f "$DB" data/spc_extra_*.txt
 maint/make_pod --version=$VERSION --version_date="$DATE" --name=$NAME \
     --summary='database with special planar difference set samples' \
@@ -19,27 +19,42 @@ maint/make_pod --version=$VERSION --version_date="$DATE" --name=$NAME \
 This file is a supplement to the default database distributed
 with the Perl 5 module Math::DifferenceSet::Planar.
 
-It contains some larger cyclic planar difference sets together with
-space metadata.  Currently, these are the standard reference sets of
-orders 262139, 262144, 524288, 1048576, 2096993, 2097023, 2097152,
-4194304, and 8388608, and lex reference sets of most of these orders.
+It contains some larger cyclic planar difference sets together with space
+metadata for most of them.  Currently, these are the standard reference
+sets of orders 161051, 177147, 262139, 262144, 371293, 390625, 524201,
+524288, 531441, 823543, 1048576, 2096993, 2097023, 2097152, 4194304,
+8388608, and 16777216, and lex reference sets of the same orders.
 The collection may be extended from time to time.
 
 The total numbers of cyclic planar differerence sets of orders
-2096993 and 2097023 are 6,445,655,386,288,147,189,605,602, and
-6,383,441,485,627,927,292,616,300, respectively.  These sets
-have 3 multipliers.  As 2097152 is a 21st power, there are only
-302,819,463,165,789,483,798,528 cyclic planar difference sets of
-order 2097152, while these sets have 63 multipliers.
+2,096,993 and 2,097,023 are 6,445,655,386,288,147,189,605,602,
+and 6,383,441,485,627,927,292,616,300, respectively.  These sets
+have 3 multipliers.  As 2,097,152 is a 21st power, there are much
+less cyclic planar difference sets of order 2,097,152, namely
+302,819,463,165,789,483,798,528, while these sets have 63 multipliers.
 
 There are 2,639,401,302,619,417,322,137,536 sets of order 4,194,304
-with 66 multipliers and 61,512,563,201,650,439,030,921,076 sets of
-order 8,388,608 with 69 multipliers.
+with 66 multipliers, 61,512,563,201,650,439,030,921,076 sets of order
+8,388,608 with 69 multipliers, and 659,275,738,182,725,866,833,788,928
+sets of order 16,777,216 with 72 multipliers.
 
 Standard reference sets are used to calculate unique I<lambda>
-and I<theta> values identifying each set.  For example, the
-planar difference set generated from the primitive polynomial
+and I<theta> values identifying each set.  For example, the planar
+difference set of order 2,096,993 generated from the primitive polynomial
 I<x^3+x-11 (mod 4,397,381,739,043)> is the reference set, multiplied by
 I<549,196,322,429 [lambda]>, plus I<1,841,964,303,308 [theta]>.
+
+16,777,216 is the 1,078,555th prime power not counting 1.
+Values of OEIS sequences related to difference sets of this
+order are: The elements of the lex reference set are sequence
+values A333852(n) for n in [311,281,206,998,407,040,195,949,467
+.. 311,281,206,998,407,040,212,726,683].  At the same time, they
+are the sequence values A353077(n) for n in [140,737,496,743,937
+.. 140,737,513,521,153].  A335866(1,078,556) = 2,342,217,793,536.
+A373514(1,078,556) = 139,653.  A383574(16,777,217) = 7.
+
+Beware that on some platforms perl might exhaust all available memory
+when handling some of the largest of these sets.
+
 EOT
 

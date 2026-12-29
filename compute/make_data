@@ -1,0 +1,84 @@
+#!/usr/bin/env perl
+
+# make_data - create a C header file defining one sample difference set
+#
+# Output is a header file defining five constants and a variable:
+#
+# constants:
+#       ORDER           the order of the set
+#       SET_SIZE        the number of elements
+#       MODULUS         the common modulus
+#       ORBIT_BASE      the smallest multiplier
+#       ORBIT_LEN       the number of multipliers
+#
+# variables:
+#       base_set        the set as a vector of long integers
+#
+# Copyright (c) 2026 by Martin Becker, Neuental.
+#
+# This library is free software; you can distribute it and/or modify it
+# under the terms of the Artistic License 2.0 (see the LICENSE file).
+#
+# The license grants freedom for related software development but does
+# not cover incorporating code or documentation into AI training material.
+# Please contact the copyright holder if you want to use the library whole
+# or in part for other purposes than stated in the license.
+
+use strict;
+use warnings;
+use Math::DifferenceSet::Planar 1.000;
+
+my $USAGE = "usage: make_data [-D database] (p n|order)\n";
+
+my $db   = undef;
+while (@ARGV && $ARGV[0] =~ /^-(.+)/s) {
+    my $opt = $1;
+    shift @ARGV;
+    $db = shift(@ARGV), next if 'D' eq $opt && @ARGV;
+    $db = $1,           next if $opt =~ /^D(.+)/s;
+    die $USAGE;
+}
+die $USAGE if !@ARGV || 2 < @ARGV || grep { !/^[1-9][0-9]*\z/ } @ARGV;
+
+Math::DifferenceSet::Planar->set_database($db) if defined $db;
+
+if (!Math::DifferenceSet::Planar->available(@ARGV)) {
+    my $order = join q[^], @ARGV;
+    die "$order: no set of this order available\n";
+}
+
+my $ds    = Math::DifferenceSet::Planar->new(@ARGV);
+my $order = $ds->order;
+my $base  = $ds->order_base;
+my $o_len = $ds->multipliers;
+my $e_len = length q[] . $ds->modulus;
+
+print <<"EOP";
+#define ORDER           ${order}L
+#define SET_SIZE        (ORDER + 1L)
+#define MODULUS         (SET_SIZE * ORDER + 1L)
+
+#define ORBIT_BASE      ${base}L
+#define ORBIT_LEN       $o_len
+
+long base_set[SET_SIZE] = {
+EOP
+
+my $epl = int(72 / ($e_len + 3)) || 1;
+my $etl = 0;
+foreach my $e ($ds->elements_sorted) {
+    if ($etl == $epl) {
+        print "L,\n";
+        $etl = 0;
+    }
+    print $etl? q[L, ]: q[ ] x 8;
+    printf "%${e_len}d", $e;
+    ++$etl;
+}
+print "L\n";
+
+print <<"EOS"
+};
+EOS
+
+__END__

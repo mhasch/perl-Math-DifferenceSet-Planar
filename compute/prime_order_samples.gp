@@ -1,4 +1,4 @@
-\\ Pari/GP script to generate prime order sample sets.
+\\ Pari/GP script to generate some prime order difference sets.
 
 forprime(p=2,4096,\
     ge=Mod(x,minpoly(ffprimroot(ffgen([p,3]))));\

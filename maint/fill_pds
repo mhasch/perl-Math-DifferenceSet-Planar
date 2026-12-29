@@ -1,6 +1,6 @@
 #!/usr/bin/env perl
 
-# Copyright (c) 2019-2024 Martin Becker, Blaubeuren.
+# Copyright (c) 2019-2026 Martin Becker, Neuental.
 # This package is free software; you can distribute it and/or modify it
 # under the terms of the Artistic License 2.0 (see LICENSE file).
 
@@ -20,7 +20,7 @@ use constant MDP => Math::DifferenceSet::Planar::;
 
 my $DB_TYPE = 'dbi:SQLite';
 my $DB_CONF = { RaiseError => 1, AutoCommit => 1 };
-my $DB_VERSION = [3, 0];
+my $DB_VERSION = [3, 1];
 
 my ($DB_NAME, $CREATE_TABLES, $UPDATE, $SHORT, $SET_TYPE, $MIN, $MAX) =
     process_options();

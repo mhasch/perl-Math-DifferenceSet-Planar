@@ -12,7 +12,7 @@ DATE='Oct 10, 2022'
 rm -f "$DB" "$POD"
 mkdir -p "$DIR"
 maint/fill_pds -z -c -f "$DB" data/pdz_000002-004096.txt
-maint/fill_pds -l -a -f "$DB" data/pdm_000002-004096.txt
+maint/fill_pds -l -a -f "$DB" data/pdl_000002-004096.txt
 maint/fill_pds -g -a -f "$DB" data/pdg_000002-004096.txt
 maint/fill_spaces -C -f "$DB" data/spc_0000002-0004096.txt
 maint/make_pod --version=$VERSION --version_date="$DATE" --name=$NAME \

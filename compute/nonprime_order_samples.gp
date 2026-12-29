@@ -1,3 +1,5 @@
+\\ Pari/GP script to generate some non-prime order difference sets
+
 is_max_o = (x1, m, e)-> {
   x0 = x1 ^ 0;
   for(i = 1, #e, if(x1^e[i] == x0, return(0))); x1^m == x0

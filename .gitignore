@@ -5,6 +5,7 @@
 /Makefile.old
 /Math-DifferenceSet-Planar-*
 /blib
+/compute/data.h
 /cover_db
 /data
 /nytprof

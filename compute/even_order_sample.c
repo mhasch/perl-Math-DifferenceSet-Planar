@@ -1,15 +1,15 @@
 /*
  * even_order_sample.c - generate an order 2^n difference set
  *
- * Copyright (c) 2023-2024 by Martin Becker, Blaubeuren.
+ * Copyright (c) 2023-2026 by Martin Becker, Neuental.
  *
  * This library is free software; you can distribute it and/or modify it
  * under the terms of the Artistic License 2.0 (see the LICENSE file).
  *
- * The licence grants freedom for related software development but does
+ * The license grants freedom for related software development but does
  * not cover incorporating code or documentation into AI training material.
  * Please contact the copyright holder if you want to use the library whole
- * or in part for other purposes than stated in the licence.
+ * or in part for other purposes than stated in the license.
  */
 
 #include <stdio.h>
@@ -21,7 +21,8 @@
 #define L1 1LL
 
 /*
- * numbers of stored conway polynomials and of slots in prime factor lists
+ * numbers of stored conway polynomials, slots in prime factor lists,
+ * and bits in parts of split numbers
  */
 #define NCP 30
 #define NPF 13
@@ -64,7 +65,7 @@ static Long CP[NCP] = {
     1073948847,         /* 30 */
 };
 
-/* exponents, lower 60 bit */
+/* exponents, lower NEB bits */
 static Fact EL[NCP] = {
     { 1L, 0L},
     { 9L, 21L, 0L},
@@ -127,7 +128,7 @@ static Fact EL[NCP] = {
       164703072086692425L, 384307168202282325L, 0L},
 };
 
-/* exponents, higher 60 bit */
+/* exponents, higher NEB bits */
 static Fact EH[NCP] = {
     { 0L, 0L},
     { 0L, 0L, 0L},
@@ -278,7 +279,7 @@ static void x_pow_n(
     *f = ff;
 }
 
-/* boolean whether x^(nl + 2^60*nh) is equal to 1 */
+/* boolean whether x^(nl + 2^NEB*nh) is equal to 1 */
 static int x_pow_n_eq_1(Long nl, Long nh)
 {
     Long a = L0;
