@@ -2716,7 +2716,7 @@ E<lt>E<lt>E<gt>E<gt> and thus require perl version 5.22 or later to run.
 As this library depends on a database with sample sets, it will not
 generate arbitrarily large sets.  The database packaged with the base
 module is good for sets with at most 4097 elements.  Extensions in various
-sizes are available on GitHub, but not intended to be uploaded to CPAN,
+sizes are available on Codeberg, but not intended to be uploaded to CPAN,
 to save storage space.  To improve efficiency for much larger sets,
 the API should presumably be changed to use PDL vectors rather than
 plain perl arrays.
@@ -2770,8 +2770,8 @@ into separate POD files while keeping API descriptions in the modules
 themselves.
 
 Bug reports and suggestions are welcome.
-Please submit them through the github issue tracker,
-L<https://github.com/mhasch/perl-Math-DifferenceSet-Planar/issues>.
+Please submit them through the Codeberg issue tracker,
+L<https://codeberg.org/mhasch/perl-Math-DifferenceSet-Planar/issues>.
 
 More information for potential contributors can be found in the file
 named F<CONTRIBUTING> in this distribution.
@@ -2841,11 +2841,11 @@ L<Math::DifferenceSet::Planar::Computation> - origins of pre-computed data.
 
 =item *
 
-L<Math::DifferenceSet::Planar::Data::M|https://github.com/mhasch/perl-Math-DifferenceSet-Planar-Data-M>,
-L<Math::DifferenceSet::Planar::Data::L|https://github.com/mhasch/perl-Math-DifferenceSet-Planar-Data-L>,
+L<Math::DifferenceSet::Planar::Data::M|https://codeberg.org/mhasch/perl-Math-DifferenceSet-Planar-Data-M>,
+L<Math::DifferenceSet::Planar::Data::L|https://codeberg.org/mhasch/perl-Math-DifferenceSet-Planar-Data-L>,
 and
-L<Math::DifferenceSet::Planar::Data::XL|https://github.com/mhasch/perl-Math-DifferenceSet-Planar-Data-XL>
-- data extension modules of various sizes, available on GitHub.  They just
+L<Math::DifferenceSet::Planar::Data::XL|https://codeberg.org/mhasch/perl-Math-DifferenceSet-Planar-Data-XL>
+- data extension modules of various sizes, available on Codeberg.  They just
 contain data and no additional functionality.  We don't intend to upload
 these modules to CPAN, where they would only be dead weight, while users
 actually interested in them should not have much trouble to fetch them
